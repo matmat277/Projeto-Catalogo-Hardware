@@ -1,5 +1,5 @@
 import Database from "./databases/Database";
-import ComponentService from "./Services/services";
+import ComponentService from "./Services/ComponentService";
 import MainController from "./controller/MainController";
 import MainScreen from "./view/MainScreen";
 
