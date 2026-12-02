@@ -20,22 +20,26 @@ export default class ComponentService implements IComponentService {
       .find((component) => component.getId() === id);
   }
 
-  public getComponentsSortedByPrice(order: "asc" | "desc"): Component[] {
+  public getComponentsSortedByPrice(
+    order: "asc" | "desc"
+    ): Component[] {
     const components = this.database.getComponents();
 
-    return components.sort((a, b) => {
-      if (order === "asc") {
-        return a.getPrice() - b.getPrice();
-      }
-
-      return b.getPrice() - a.getPrice();
+    return this.ordenar(components, (a, b) => {
+        if (order === "asc") {
+            return a.getPrice() - b.getPrice();
+        }
+      
+        return b.getPrice() - a.getPrice();
     });
   }
 
   public getComponentsSortedAlphabetically(): Component[] {
     const components = this.database.getComponents();
 
-    return components.sort((a, b) => a.getModel().localeCompare(b.getModel()));
+    return this.ordenar(components, (a, b) =>
+        a.getModel().localeCompare(b.getModel())
+    );
   }
 
   public getComponentsByType(type: ComponentType): Component[] {
@@ -47,4 +51,5 @@ export default class ComponentService implements IComponentService {
   private ordenar<T>(items: T[], comparador: (a: T, b: T) => number): T[] {
     return [...items].sort(comparador);
   }
+  // ^  Nesse caso, o objetivo é criar um método que receba qualquer lista e uma função responsável por comparar seus elementos.
 }

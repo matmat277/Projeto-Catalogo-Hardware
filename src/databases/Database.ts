@@ -22,12 +22,18 @@ export default class Database {
       new Motherboard(9, "MSI", "B840M Gaming WiFi6E", 799.99,"AM5", "mATX"),
       new GPU(10, "Radeon", "RX 7600XT", 1899.99, 8),
       new GPU(11, "NVIDIA", "RTX 3070", 2399.99, 8),
+      new GPU(12, "NVIDIA", "RTX 3090 ti", 8999.99, 24),
+      new GPU(13, "Radeon", "RX 7900XTX", 7999.99, 24),
+      new CPU(14, "intel", "Core i7 13500H", 1300, 12, "LGA-1700"),
+      new Motherboard(15, "Gigabyte", "A520M K V2", 489.99,"AM4", "mATX"),
+     new PSU(16, "MSI", "MAG A650BN", 650, 500),
 
     );
     this.components[1].setStatus(ComponentStatus.AVAILABLE);
     this.components[4].setStatus(ComponentStatus.OUT_OF_STOCK)
     this.components[3].setStatus(ComponentStatus.DISCONTINUED);
     this.components[10].setStatus(ComponentStatus.DISCONTINUED);
+    this.components[6].setStatus(ComponentStatus.OUT_OF_STOCK);
 
   }
 

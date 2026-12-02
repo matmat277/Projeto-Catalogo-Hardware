@@ -121,7 +121,7 @@ test("não deve permitir adicionar componente indisponível", () => {
         "AM4"
     );
 
-    cpu.setStatus(ComponentStatus.OUT_OF_STOCK);
+    cpu.setStatus(ComponentStatus.DISCONTINUED);
 
     expect(() => {
         computer.adicionarComponente(cpu);

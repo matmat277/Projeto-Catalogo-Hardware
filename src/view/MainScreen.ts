@@ -153,8 +153,7 @@ export default class MainScreen {
   private printComponents(components: Component[]): void {
     for (let component of components) {
       console.log("\nID: " + component.getId());
-      console.log("Marca: " + component.getBrand());
-      console.log("Modelo: " + component.getModel());
+      console.log("Descrição: " + component.getDescription());
       console.log("Status: " + this.getStatusLabel(component.getStatus()));
       console.log("Preço: R$ " + component.getPrice().toFixed(2));
       console.log("-----------------------------");
