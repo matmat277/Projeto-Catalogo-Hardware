@@ -43,4 +43,8 @@ export default class ComponentService implements IComponentService {
       .getComponents()
       .filter((component) => component.getType() === type);
   }
+
+  private ordenar<T>(items: T[], comparador: (a: T, b: T) => number): T[] {
+    return [...items].sort(comparador);
+  }
 }
